@@ -110,10 +110,10 @@ class Tm1637:
         4.repeat:
             digit := num % 10
 
-            if digit == 0 and num == 0 and not leading_zero:
-                digits[4-it-1] = 0x00
+            if it > 0 and num == 0 and not leading_zero:
+                digits[3 - it] = 0x00
             else:
-                digits[4-it-1] = digitToSegment[digit & 0x0f]
+                digits[3 - it] = digitToSegment[digit & 0x0f]
 
             num /= 10
 
